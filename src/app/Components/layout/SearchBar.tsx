@@ -7,7 +7,7 @@ export default function SearchBar() {
     <Form
       action="/"
       scroll={false}
-      className="maw-w-3xl mx-auto flex w-full flex-col items-center gap-3"
+      className="mx-auto flex w-full max-w-3xl flex-col items-center gap-3"
     >
       <label
         htmlFor="search"
