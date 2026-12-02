@@ -9,7 +9,9 @@ import FormField from "../ui/FormField";
 const initialState: FormState = {};
 
 export default function RegisterForm() {
+  // Running the register server action. State holds the errors and values, pending is true while the action is being processed.
   const [state, formAction, pending] = useActionState(register, initialState);
+  // Remember the selected role, default would be customer.
   const role = state.values?.role ?? "customer";
 
   return (
@@ -19,6 +21,7 @@ export default function RegisterForm() {
       </h1>
 
       <form action={formAction} noValidate className="mt-6 flex flex-col gap-4">
+        {/* THe server action turns "Manager" into venueManager: true  on registration */}
         <fieldset className="text-text-primary flex flex-col items-center gap-2">
           <legend className="mb-2 w-full text-center text-lg">
             I want to ...
@@ -44,7 +47,7 @@ export default function RegisterForm() {
             </label>
           </div>
         </fieldset>
-
+        {/* Keeps typed values after an error. Password fields are cleared on purpose */}
         <FormField
           label="Username"
           name="name"

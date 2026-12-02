@@ -23,6 +23,7 @@ export default function ProfilePage({ searchParams }: PageProps<"/profile">) {
   );
 }
 
+//SearchParams and cookies are used to make this part dynamic so it loads inside Suspense and the page shell can show "Loading profile..." first.
 async function ProfileContent({
   searchParams,
 }: {
@@ -38,6 +39,7 @@ async function ProfileContent({
   let venues;
   try {
     const [profileResponse, bookingsResponse, venuesResponse] =
+      // Fetch profile, bookings and venues at the same time instead of one by one for better performance
       await Promise.all([
         getUserProfile(session.name, token),
         getMyBookings(session.name, token),
@@ -54,8 +56,13 @@ async function ProfileContent({
 
   return (
     <>
+      {/*
+      ?booked=1 gets added when the confirm booking form is submitted successfully
+    */}
       {booked && <BookingConfirmed />}
       <ProfileHeader profile={profile} />
+      {/*
+{/* Only venue managers can see their venues and the bookings at them  */}
       {profile.venueManager && (
         <div>
           <div className="mt-10">

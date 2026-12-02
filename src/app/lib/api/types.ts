@@ -49,11 +49,6 @@ export type LoginResponseData = AuthProfile & {
   accessToken: string;
 };
 
-export type ApiKeyResponseData = {
-  name: string;
-  key: string;
-};
-
 export type VenueMeta = {
   wifi?: boolean;
   parking?: boolean;

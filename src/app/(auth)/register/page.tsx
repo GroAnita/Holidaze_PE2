@@ -8,6 +8,7 @@ export default function RegisterPage() {
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-16">
       <div className="border-brand grid w-full max-w-5xl overflow-hidden rounded-2xl border-8 md:grid-cols-2">
+        {/* Welcome panel with image, only shown on medium screens and above so the form will come first on mobile. */}
         <div className="bg-footer text-footer-text hidden flex-col items-center gap-6 px-8 py-10 text-center md:flex">
           <p className="font-italiana text-5xl tracking-widest">Holidaze</p>
           <p className="font-manrope text-lg tracking-wide">

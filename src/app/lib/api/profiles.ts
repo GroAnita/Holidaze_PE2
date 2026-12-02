@@ -34,6 +34,7 @@ export function getMyVenues(name: string, token: string) {
 export type ProfilePayload = {
   bio?: string;
   avatar?: Media;
+  banner?: Media;
   venueManager?: boolean;
 };
 

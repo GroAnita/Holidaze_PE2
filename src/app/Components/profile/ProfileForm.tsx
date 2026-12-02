@@ -8,6 +8,7 @@ import { updateProfileAction } from "../../lib/api/profileActions";
 import Avatar from "../ui/Avatar";
 import Button from "../ui/Button";
 import FormField, { inputStyles } from "../ui/FormField";
+import Image from "next/image";
 
 type ProfileFormProps = {
   profile: Profile;
@@ -21,8 +22,11 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
   const [avatarUrl, setAvatarUrl] = useState(
     state.values?.avatarUrl ?? profile.avatar?.url ?? "",
   );
+  const [bannerUrl, setBannerUrl] = useState(
+    state.values?.bannerUrl ?? profile.banner?.url ?? "",
+  );
   const [bio, setBio] = useState(state.values?.bio ?? profile.bio ?? "");
-  const previewUrl = avatarUrl.startsWith("http") ? avatarUrl : "undefined";
+  const previewUrl = avatarUrl.startsWith("http") ? avatarUrl : undefined;
 
   return (
     <div className="bg-surface font-manrope w-full max-w-xl rounded-xl p-8 shadow-sm">
@@ -31,6 +35,23 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
       </h1>
 
       <form action={formAction} noValidate className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          {bannerUrl.startsWith("http") && (
+            <div className="relative h-32 w-full overflow-hidden rounded-lg">
+              <Image src={bannerUrl} alt="" fill className="object-cover" />
+            </div>
+          )}
+          <FormField
+            label="Banner image URL"
+            name="bannerUrl"
+            type="url"
+            placeholder="https://..."
+            value={bannerUrl}
+            onChange={(e) => setBannerUrl(e.target.value)}
+            error={state.errors?.bannerUrl}
+          />
+        </div>
+
         <div className="flex items-center gap-4">
           <Avatar
             name={profile.name}

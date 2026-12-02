@@ -10,6 +10,7 @@ function getText(formData: FormData, key: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+// new URL() trows on invalid text. it also only allows http and https protocols.
 function isValidUrl(value: string) {
   try {
     const url = new URL(value);
@@ -28,11 +29,15 @@ export async function updateProfileAction(
   if (!token || !session) redirect("/login");
 
   const avatarUrl = getText(formData, "avatarUrl");
+  const bannerUrl = getText(formData, "bannerUrl");
   const bio = getText(formData, "bio");
+  // checkbox only sent when checked.
   const venueManager = formData.has("venueManager");
+  // Values sent back to refill the form in case of errors.
   const values = {
     avatarUrl,
     bio,
+    bannerUrl,
     venueManager: venueManager ? "on" : "",
   };
 
@@ -40,6 +45,10 @@ export async function updateProfileAction(
   if (avatarUrl && !isValidUrl(avatarUrl)) {
     errors.avatarUrl = "Please enter a valid Image URL (https:// or http://).";
   }
+  if (bannerUrl && !isValidUrl(bannerUrl)) {
+    errors.bannerUrl = "Please enter a valid Image URL (https:// or http://).";
+  }
+  // Api allows bio up to 160 characters.
   if (bio && bio.length > 160) {
     errors.bio = "Bio must be 160 characters or less.";
   }
@@ -48,18 +57,29 @@ export async function updateProfileAction(
     bio,
     venueManager,
   };
+
+  // Only includes the avatar in payload if the avatarUrl is provided. same for banner
   if (avatarUrl) {
     payload.avatar = {
       url: avatarUrl,
       alt: `${session.name}'s profile picture`,
     };
   }
+
+  if (bannerUrl) {
+    payload.banner = {
+      url: bannerUrl,
+      alt: `${session.name}'s banner image`,
+    };
+  }
   try {
     const { data } = await updateProfile(session.name, payload, token);
+    // Update cookie too, so header shows the new avatar without needing a page reload.
     await updateSessionProfile({
       ...session,
       bio: data.bio,
       avatar: data.avatar,
+      banner: data.banner,
       venueManager: Boolean(data.venueManager),
     });
   } catch (error) {

@@ -42,3 +42,8 @@ All design work (Figma designs, mockups, colour palette and images) is my own. T
 
 - **AI:** Helped me make the table in the README.md, and reminded me of the correct Markdown syntax for links and formatting
 - **AI wrote:** this log, from the conversation history and the git history
+
+## 2 December
+
+- **AI:** Helped me with some error checking I couldnt figure out myself, including validating URLs for avatar and banner images and handling errors correctly. apparently I had missed an } in my code. that put banner inside avatar.
+  I found the issue and corrected it myself.

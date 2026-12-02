@@ -9,6 +9,7 @@ import FormField from "../ui/FormField";
 const initialState: FormState = {};
 
 export default function LoginForm() {
+  // running the login server action. State holds errors and calues, pending is true while the action is being processed.
   const [state, formAction, pending] = useActionState(login, initialState);
 
   return (
@@ -22,6 +23,7 @@ export default function LoginForm() {
 
       <form
         action={formAction}
+        // Turns of the browser own validation, so the servers error messages show up instead of the browser ones.
         noValidate
         className="mt-10 flex flex-col gap-5"
       >
@@ -31,6 +33,7 @@ export default function LoginForm() {
           type="email"
           placeholder="Your email address"
           autoComplete="email"
+          // Keep the typed email after a failed login. The password is cleared on purpose
           defaultValue={state.values?.email}
           error={state.errors?.email}
         />

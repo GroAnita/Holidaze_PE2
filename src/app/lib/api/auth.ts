@@ -4,7 +4,6 @@ import type {
   LoginPayload,
   AuthProfile,
   LoginResponseData,
-  ApiKeyResponseData,
 } from "./types";
 
 export function registerUser(payload: RegisterPayload) {
@@ -14,16 +13,11 @@ export function registerUser(payload: RegisterPayload) {
   });
 }
 
+//?_holidaze=true makes the API inc venueManager in the response.
+// So we can know that user is a venue manager.
 export function loginUser(payload: LoginPayload) {
   return apiFetch<{ data: LoginResponseData }>("/auth/login?_holidaze=true", {
     method: "POST",
     body: payload,
-  });
-}
-
-export function createApiKey(token: string) {
-  return apiFetch<{ data: ApiKeyResponseData }>("/auth/create-api-key", {
-    method: "POST",
-    token,
   });
 }

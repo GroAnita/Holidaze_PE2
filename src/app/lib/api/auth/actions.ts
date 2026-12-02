@@ -5,12 +5,15 @@ import { loginUser, registerUser } from "../auth";
 import { setSession, clearSession } from "./session";
 import { ApiError } from "../types";
 
+// The server action sends back a general message to the form.
+// Errors per field, and the typed values so the form refills them.
 export type FormState = {
   message?: string;
   errors?: Record<string, string>;
   values?: Record<string, string>;
 };
 
+// formData.get() can return a file or null, so needed to check if it is a string.
 function getText(formData: FormData, key: string) {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
@@ -23,11 +26,13 @@ function errorMessage(error: unknown) {
 }
 
 export async function login(
+  // useActionState passes the previous state first. Its not used here, so it starts with _prevState
   _prevState: FormState,
   formData: FormData,
 ): Promise<FormState> {
   const email = getText(formData, "email").trim();
   const password = getText(formData, "password");
+  // keep the email but never password if failed login.
   const values = { email };
 
   const errors: Record<string, string> = {};
@@ -42,7 +47,7 @@ export async function login(
   } catch (error) {
     return { message: errorMessage(error), values };
   }
-
+  // redirect() must be out side of the try/catch block to ensure it only happens on successful login.
   redirect("/");
 }
 

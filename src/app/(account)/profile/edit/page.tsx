@@ -18,15 +18,18 @@ export default function EditProfilePage() {
   );
 }
 
+// Reading cookies is the dynamic part, so it loads inside Suspense.
 async function EditProfileContent() {
   const token = await getToken();
   const session = await getProfile();
   if (!token || !session) redirect("/login");
 
   let profile;
+  // Get the latest profile from the API so the form starts with the current bio, avatar and banners
   try {
     profile = (await getUserProfile(session.name, token)).data;
   } catch (error) {
+    // Token expired or invalid – sends them back to log in again
     if (error instanceof ApiError && error.status === 401) redirect("/login");
     throw error;
   }
