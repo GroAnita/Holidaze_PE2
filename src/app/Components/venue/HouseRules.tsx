@@ -5,6 +5,8 @@ type HouseRulesProps = {
 };
 
 export default function HouseRules({ petsAllowed }: HouseRulesProps) {
+  // The API only has a pets setting, so that's the only rule for now.
+  // Kept as a list so more rules are easy to be able to add later
   const rules = [
     {
       icon: PawPrint,

@@ -3,6 +3,10 @@ import { Search } from "lucide-react";
 import Button from "../ui/Button";
 
 export default function SearchBar() {
+  {
+    /* next/form with action="/" sends the search to the home page as ?q=... in the URL,
+    without a full page reload. scroll={false} keeps the page from jumping to the top */
+  }
   return (
     <Form
       action="/"
@@ -18,6 +22,7 @@ export default function SearchBar() {
       <div className="flex w-full flex-col gap-3 sm:flex-row">
         <input
           id="search"
+          // name="q" becomes ?q= in the URL, which the home page reads to the search
           name="q"
           type="search"
           placeholder="Search for a venue"

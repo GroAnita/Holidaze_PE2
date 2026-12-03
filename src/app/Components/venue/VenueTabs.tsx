@@ -9,6 +9,8 @@ const tabs = [
   { id: "policies", label: "Policies" },
 ];
 
+// These looks like tabs, but they're links that jump to sections further down the page.
+// That's why it's a <nav> with links and not role="tablist" (all content is visible all the time)
 export default function VenueTabs() {
   const [activeTab, setActiveTab] = useState("about");
 

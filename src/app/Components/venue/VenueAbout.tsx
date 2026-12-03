@@ -1,5 +1,6 @@
 import type { VenueMeta } from "../../lib/api/types";
 import { Car, PawPrint, Users, Utensils, Wifi } from "lucide-react";
+import { pluralize } from "../../lib/format";
 
 type VenueAboutProps = {
   description: string;
@@ -13,6 +14,8 @@ const amenityLabels = [
   { key: "breakfast", label: "Breakfast", icon: Utensils },
   { key: "pets", label: "Pets Allowed", icon: PawPrint },
 ] as const;
+// as const makes TypeScript treat the keys as exact names ("wifi", "parking" etc),
+// so meta[item.key] below is allowed
 
 export default function VenueAbout({
   description,
@@ -28,8 +31,7 @@ export default function VenueAbout({
         </h2>
         <p className="text-text-muted mb-4 flex items-center gap-2 text-sm">
           <Users className="h-4 w-4" aria-hidden="true" />
-          Up to {maxGuests} {maxGuests === 1 ? "guest" : "guests"} guests can
-          stay here.
+          Up to {maxGuests} {pluralize(maxGuests, "guest")} can stay here.
         </p>
         <p className="text-text-primary whitespace-pre-line">{description}</p>
       </div>

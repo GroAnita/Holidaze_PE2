@@ -17,6 +17,7 @@ type VenueDetailsProps = {
   id: string;
 };
 
+// Server component: fetches the venue (with bookings and owner) and builds the whole of venue page
 export default async function VenueDetails({ id }: VenueDetailsProps) {
   let venue;
   try {
@@ -31,10 +32,11 @@ export default async function VenueDetails({ id }: VenueDetailsProps) {
     }
     throw error;
   }
+  // The logged-in user (or null), used to show the Edit button and the booking options
   const profile = await getProfile();
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8">
       <section className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <VenueHeader
           name={venue.name}
@@ -56,7 +58,7 @@ export default async function VenueDetails({ id }: VenueDetailsProps) {
       <div className="mt-6">
         <VenueTabs />
       </div>
-      <div className="grid gap-12 py-8 lg:grid-cols-[3fr_2fr] lg:items-start">
+      <div className="grid scroll-mt-4 gap-12 py-8 lg:grid-cols-[3fr_2fr] lg:items-start">
         <section id="about">
           <VenueAbout
             description={venue.description}
@@ -64,6 +66,8 @@ export default async function VenueDetails({ id }: VenueDetailsProps) {
             meta={venue.meta}
           />
         </section>
+        {/* Sticky on desktop so the booking card follows when scrolling.
+    The id is also used by MobileBookingBar to know when the card is visible */}
         <aside id="your-stay" className="scroll-mt-4 lg:sticky lg:top-4">
           <VenueStayPicker
             maxGuests={venue.maxGuests}
@@ -79,9 +83,10 @@ export default async function VenueDetails({ id }: VenueDetailsProps) {
         <VenueMap location={venue.location} venueName={venue.name} />
       </section>
       <section id="policies" className="scroll-mt-4 py-8">
+        {/* pets can be undefined in the API data, Boolean() turns that into false */}
         <HouseRules petsAllowed={Boolean(venue.meta.pets)} />
       </section>
       <MobileBookingBar price={venue.price} />
-    </main>
+    </div>
   );
 }

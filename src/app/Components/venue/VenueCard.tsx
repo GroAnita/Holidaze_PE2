@@ -9,7 +9,7 @@ type VenueCardProps = {
 };
 
 export default function VenueCard({ venue }: VenueCardProps) {
-  const image = venue.media[0];
+  const image = venue.media[0]; // The first photo is the card image. Falls back to a placeholder if the venue has none
 
   return (
     <article className="bg-surface flex h-full flex-col overflow-hidden rounded-xl">
@@ -25,9 +25,9 @@ export default function VenueCard({ venue }: VenueCardProps) {
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-text-primary font-playfair-display text-2xl">
+          <h3 className="text-text-primary font-playfair-display text-2xl">
             {venue.name}
-          </h2>
+          </h3>
           <VcIconBar meta={venue.meta} />
         </div>
 
@@ -45,7 +45,12 @@ export default function VenueCard({ venue }: VenueCardProps) {
               {formatPrice(venue.price)}
             </p>
           </div>
-          <Button href={`/venues/${venue.id}`}>View stay</Button>
+          <Button
+            href={`/venues/${venue.id}`}
+            aria-label={`View stay at ${venue.name}`}
+          >
+            View stay
+          </Button>
         </div>
       </div>
     </article>

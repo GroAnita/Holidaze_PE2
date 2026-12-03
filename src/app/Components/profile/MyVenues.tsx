@@ -9,6 +9,7 @@ type MyVenuesProps = {
   venues: Venue[];
 };
 
+// Only the owner of the venue can see this section
 export default function MyVenues({ venues }: MyVenuesProps) {
   return (
     <section className="font-manrope">
@@ -40,6 +41,7 @@ export default function MyVenues({ venues }: MyVenuesProps) {
                 </p>
                 <Link
                   href={`/venues/${venue.id}/edit`}
+                  aria-label={`Edit ${venue.name}`}
                   className="text-text-primary flex items-center gap-1 text-sm hover:underline"
                 >
                   <Pencil className="h-4 w-4" aria-hidden="true" />

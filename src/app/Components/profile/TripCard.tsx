@@ -14,6 +14,7 @@ type TripCardProps = {
 };
 
 export default function TripCard({ booking }: TripCardProps) {
+  // venue can be missing if the host has deleted it, so everything below checks for it
   const { venue } = booking;
   const nights = nightsBetween(booking.dateFrom, booking.dateTo);
   const image = venue?.media?.[0];
@@ -29,7 +30,6 @@ export default function TripCard({ booking }: TripCardProps) {
           alt={image?.alt || venue?.name || "Venue"}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-
           className="object-cover"
         />
       </div>

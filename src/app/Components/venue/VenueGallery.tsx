@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Venue } from "../../lib/api/venues";
+import type { Venue } from "../../lib/api/venues";
 import PhotoDialog from "./PhotoDialog";
 
 type VenueGalleryProps = {
@@ -8,10 +8,11 @@ type VenueGalleryProps = {
 };
 
 export default function VenueGallery({ media, venueName }: VenueGalleryProps) {
+  // First photo is the large one, the next up to 4 are thumbnails.
+  // If there are fewer than 4, fills the empty spots with placeholders so the grid looks complete
   const hero = media[0];
   const thumbnails = media.slice(1, 5);
-  const minThumbnails = Math.min(thumbnails.length, 4);
-  const placeholderThumbnails = Array.from({ length: 4 - minThumbnails });
+  const placeholderThumbnails = Array.from({ length: 4 - thumbnails.length });
 
   if (!hero) return null;
 

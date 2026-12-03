@@ -2,11 +2,17 @@ import Image from "next/image";
 import Button from "../ui/Button";
 
 export default function Hero() {
+  {
+    /* Isolate creates its own layer so -z-10 puts the image behind the text but still inside the hero.*/
+  }
   return (
     <section className="relative isolate flex min-h-[70vh] w-full items-center justify-center overflow-hidden px-6 py-16 text-center">
+      {/*
+Preload; this is my largest image when the page opens, so it starts loading immediately. its always full screen width.
+      */}
       <Image
         src="/register-hero.jpg"
-        alt="Resort hero image"
+        alt=""
         fill
         sizes="100vw"
         preload

@@ -8,6 +8,8 @@ type MyTripsProps = {
 };
 
 export default function MyTrips({ bookings }: MyTripsProps) {
+  // A trip counts as upcoming until its check-out day has passed.
+  // toApiDate uses the local date, not UTC
   const today = toApiDate(new Date());
   const upcoming = bookings.filter((b) => b.dateTo.slice(0, 10) >= today);
   const past = bookings.filter((b) => b.dateTo.slice(0, 10) < today).reverse();
@@ -27,7 +29,7 @@ export default function MyTrips({ bookings }: MyTripsProps) {
     <div className="font-manrope flex flex-col gap-10">
       <section id="trips" className="scroll-mt-4">
         <h2 className="text-feedback-success-text border-text-primary mb-6 border-b pb-2 text-2xl">
-          Your Upcoming stays
+          Your upcoming stays
         </h2>
         {upcoming.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -43,6 +45,7 @@ export default function MyTrips({ bookings }: MyTripsProps) {
         )}
       </section>
 
+      {/* Past stays are folded away so upcoming trips come first */}
       {past.length > 0 && (
         <details className="group">
           <summary className="text-feedback-success-text cursor-pointer text-xl">

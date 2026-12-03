@@ -7,6 +7,7 @@ import Button from "../ui/Button";
 import { inputStyles } from "../ui/FormField";
 import type { Media } from "../../lib/api/types";
 
+// My own limit, to keep the gallery tidy (the gallery shows 1 large + 4 small)
 const MAX_IMAGES = 5;
 
 type MediaInputProps = {
@@ -29,6 +30,7 @@ export default function MediaInput({
   error,
   initialImages = [],
 }: MediaInputProps) {
+  // The list of added photos. When editing, it starts with the venue's existing photos
   const [images, setImages] = useState<MediaItem[]>(
     initialImages.map((m) => ({ url: m.url, alt: m.alt ?? "" })),
   );
@@ -41,7 +43,9 @@ export default function MediaInput({
   function handleAdd() {
     const trimmedUrl = url.trim();
     if (!isValidUrl(trimmedUrl)) {
-      setUrlError("Please enter a valid image URL starting with https://");
+      setUrlError(
+        "Please enter a valid image URL starting with https:// or http://",
+      );
       return;
     }
     setImages([...images, { url: trimmedUrl, alt: alt.trim() }]);
@@ -71,6 +75,8 @@ export default function MediaInput({
         Show your guests what they get. Up to {MAX_IMAGES} images.
       </p>
 
+      {/* These inputs have no name, so they're not sent with the form.
+    They're only for typing. "Add image" moves the photo into the list below */}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-text-primary flex flex-col gap-1 text-sm">
           Image URL
@@ -130,9 +136,11 @@ export default function MediaInput({
                   aria-label={`Remove image ${index + 1}`}
                   className="bg-surface/90 text-text-primary absolute top-2 right-2 rounded-full p-1"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+              {/* This is what the form actually sends: one mediaUrl and one mediaAlt per photo.
+              venueActions reads them with formData.getAll() */}
               {image.alt && (
                 <p className="text-text-muted text-xs">{image.alt}</p>
               )}

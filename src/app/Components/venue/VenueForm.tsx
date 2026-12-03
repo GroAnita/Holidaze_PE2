@@ -21,6 +21,8 @@ const amenities = [
   { name: "pets", label: "Pet friendly" },
 ];
 
+// Turns a saved venue into the same shape as the form values,
+// so the edit form can start as filled in. Checkboxes use "on" like a real form
 function venueToValues(venue: Venue): Record<string, string> {
   return {
     name: venue.name,
@@ -43,6 +45,8 @@ type VenueFormProps = {
 };
 
 export default function VenueForm({ venue }: VenueFormProps) {
+  // The same form is used for create and edit. With a venue it's edit mode:
+  // bind fills in the venue id for updateVenueAction
   const isEdit = Boolean(venue);
   const action = venue
     ? updateVenueAction.bind(null, venue.id)
@@ -94,7 +98,7 @@ export default function VenueForm({ venue }: VenueFormProps) {
               errors.description
                 ? "description-hint description-error"
                 : "description-hint"
-            }
+            } // Screen readers read the hint, and the error too when there is one
             maxLength={1000}
             className={inputStyles}
           />
@@ -194,7 +198,7 @@ export default function VenueForm({ venue }: VenueFormProps) {
                   type="checkbox"
                   name={amenity.name}
                   defaultChecked={values[amenity.name] === "on"}
-                  className="accent-cta-brand h-4 w-4"
+                  className="accent-brand h-4 w-4"
                 />
                 {amenity.label}
               </label>

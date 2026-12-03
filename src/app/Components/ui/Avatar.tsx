@@ -8,6 +8,8 @@ type AvatarProps = {
   className?: string;
 };
 
+// Round profile picture used in the header, profile page, forms and booking list.
+// Shows the user's initials if there's no avatar
 export default function Avatar({
   name,
   avatar,

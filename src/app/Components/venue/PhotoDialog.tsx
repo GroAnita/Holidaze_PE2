@@ -10,12 +10,15 @@ type PhotoDialogProps = {
 };
 
 export default function PhotoDialog({ media, venueName }: PhotoDialogProps) {
+  // reference to the dialog element, so the button can open and close it
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
     <>
       <button
         type="button"
+        // showModal() opens it as a modal: Escape closes it, focus will stay inside it,
+        // and the rest of the page can't be clicked.
         onClick={() => dialogRef.current?.showModal()}
         className="bg-surface/90 hover:bg-surface text-text-primary font-manrope absolute right-3 bottom-3 flex items-center gap-2 rounded-lg px-3 py-2 text-sm shadow-md"
       >
@@ -23,11 +26,14 @@ export default function PhotoDialog({ media, venueName }: PhotoDialogProps) {
         View photos ({media.length})
       </button>
 
+      {/* Removes the browser's default dialog margin and size, so it fills the whole screen.
+    Page scroll is locked by html:has(dialog[open]) in globals.css */}
       <dialog
         ref={dialogRef}
         aria-label={`Photos of ${venueName}`}
         className="bg-background m-0 h-full max-h-none w-full max-w-none p-0"
       >
+        {/* sticky: the title and close button stay at the top while scrolling through the photos */}
         <div className="bg-background border-border-subtle sticky top-0 z-10 flex items-center justify-between border-b px-4 py-3">
           <h2 className="font-manrope text-text-primary text-lg font-semibold">
             {venueName} · {media.length} photos

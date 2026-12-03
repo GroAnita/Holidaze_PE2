@@ -7,6 +7,7 @@ import {
   nightsBetween,
   pluralize,
   toLocalDate,
+  toApiDate,
 } from "../../lib/format";
 import Avatar from "../ui/Avatar";
 
@@ -21,13 +22,16 @@ type BookingsAtMyVenuesProps = {
 export default function BookingsAtMyVenues({
   venues,
 }: BookingsAtMyVenuesProps) {
+  // Flatten all bookings from all venues into a single array of rows with venue info included
+  // Sortet by check in date( ISO strings sorts correctly as text)
   const rows: BookingRow[] = venues
     .flatMap((venue) =>
       (venue.bookings ?? []).map((booking) => ({ ...booking, venue })),
     )
     .sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
 
-  const today = new Date().toISOString().slice(0, 10);
+  // a booking counts as upcoming until its check out date has passed
+  const today = toApiDate(new Date());
   const upcoming = rows.filter((r) => r.dateTo.slice(0, 10) >= today);
   const past = rows.filter((r) => r.dateTo.slice(0, 10) < today);
 
@@ -42,6 +46,7 @@ export default function BookingsAtMyVenues({
         <p className="text-text-muted">No upcoming bookings.</p>
       )}
 
+      {/* <details> and <summary> make a section that opens and closes without any JavaScript */}
       {past.length > 0 && (
         <details className="mt-6">
           <summary className="text-feedback-success-text cursor-pointer text-xl">
@@ -59,6 +64,7 @@ export default function BookingsAtMyVenues({
 function BookingList({ rows }: { rows: BookingRow[] }) {
   return (
     <>
+      {/* Table on larger screens, cards on mobile where a table would have been too wide */}
       <table className="hidden w-full text-left text-sm md:table">
         <thead className="text-text-muted border-border-control border-b">
           <tr>
@@ -113,7 +119,7 @@ function BookingList({ rows }: { rows: BookingRow[] }) {
             <GuestCell row={row} />
             <Link
               href={`/venues/${row.venue.id}`}
-              className="font-semiboldhover:underline"
+              className="font-semibold hover:underline"
             >
               {row.venue.name}
             </Link>
@@ -164,6 +170,7 @@ function DateRange({ row }: { row: BookingRow }) {
   );
 }
 
+// The API doesn't store a total, so it's worked out from nights × the venue's prices
 function total(row: BookingRow) {
   return nightsBetween(row.dateFrom, row.dateTo) * row.venue.price;
 }

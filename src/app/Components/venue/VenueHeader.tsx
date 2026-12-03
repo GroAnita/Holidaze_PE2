@@ -38,7 +38,8 @@ export default function VenueHeader({
                 fill="currentColor"
                 aria-hidden="true"
               />
-              <span className="sr-only">Rated </span>
+              <span className="sr-only">Rated </span>{" "}
+              {/* sr-only text is hidden on screen but read by screen readers: "Rated 4.5 out of 5" instead of just "4.5" */}
               {rating.toFixed(1)}
               <span className="sr-only"> out of 5</span>
             </span>

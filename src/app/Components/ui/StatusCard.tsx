@@ -8,10 +8,12 @@ type StatusCardProps = {
   title: string;
   text: string;
   image: string;
-  actions: ReactNode;
+  actions: ReactNode; // Any JSX, so each page can choose its own buttons
   showContactLink?: boolean;
 };
 
+// Shared layout for the 404, error and "coming soon" pages, so they all look the same.
+// Each page passes its own text, image and buttons
 export default function StatusCard({
   eyebrow,
   code,
@@ -43,9 +45,9 @@ export default function StatusCard({
         </div>
         <Image
           src={image}
-          alt=""
+          alt="" // alt="" because the image is only decoration
           width={800}
-          height={640}
+          height={533}
           className="mx-auto h-auto w-full max-w-lg"
         />
       </section>

@@ -2,40 +2,44 @@ import Link from "next/link";
 import { getProfile } from "../../lib/api/auth/session";
 import UserMenu from "./UserMenu";
 
+// Server component reads the logic cookie to show either user menu or login link
+// this is why layout.tsx wraps it in Suspense.
 export default async function Header() {
   const profile = await getProfile();
   return (
-    <header className="bg-background p-4 dark:bg-black">
+    <header className="bg-background p-4">
       <section className="flex items-center justify-between">
         <Link
           href="/"
           className="brand-logo text-5xl"
           aria-label="Holidaze home"
         >
-          <span className="text-feedback-success-text font-italiana font-normal tracking-wider dark:text-white">
+          <span className="text-feedback-success-text font-italiana font-normal tracking-wider">
             HOLIDAZE
           </span>
+          {/* Bouncing dot, animated in globals.css (stops if the user prefers reduced motion) */}
           <span className="brand-dot" aria-hidden="true" />
         </Link>
 
-        <div className="flex items-center gap-4">
+        <nav aria-label="Main" className="flex items-center gap-4">
           <Link
-            href="/"
-            className="text-feedback-success-text font-playfair-display dark:text-white"
+            href="/#venues"
+            className="text-feedback-success-text font-playfair-display"
           >
             Explore
           </Link>
+          {/* UserMenu is a client component because the dropdown needs to open and close */}
           {profile ? (
             <UserMenu name={profile.name} avatar={profile.avatar} />
           ) : (
             <Link
               href="/login"
-              className="text-feedback-success-text font-playfair-display dark:text-white"
+              className="text-feedback-success-text font-playfair-display"
             >
-              LogIn
+              Log In
             </Link>
           )}
-        </div>
+        </nav>
       </section>
     </header>
   );

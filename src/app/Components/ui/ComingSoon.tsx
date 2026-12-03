@@ -7,6 +7,8 @@ type ComingSoonProps = {
   showContactLink?: boolean;
 };
 
+// Placeholder for pages that are not built yet (Contact, Terms, Privacy).
+// Uses StatusCard so it looks like the 404 and error pages
 export default function ComingSoon({
   title,
   text,

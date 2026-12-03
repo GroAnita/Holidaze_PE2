@@ -12,12 +12,16 @@ type UserMenuProps = {
 
 export default function UserMenu({ name, avatar }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  // Reference to the menu container for detecting outside clicks
   const menuRef = useRef<HTMLDivElement>(null);
 
+  // while menu open , listen for clicks outside and escape key to close the menu
+  // it only listens when the menu is open
   useEffect(() => {
     if (!isOpen) return;
 
     function handleClickOutside(event: MouseEvent) {
+      // contains() checks if the clicked element is inside the menu
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
@@ -30,6 +34,8 @@ export default function UserMenu({ name, avatar }: UserMenuProps) {
 
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
+    // cleanup event listeners when the menu closes or component unmounts
+    // if not they would pile up every time the menu opens
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
@@ -41,7 +47,7 @@ export default function UserMenu({ name, avatar }: UserMenuProps) {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
+        aria-expanded={isOpen} // tells screen readers if the menu is open
         aria-label={`Account menu for ${name}`}
         className="focus-visible:ring-focus-ring rounded-full focus-visible:ring-2 focus-visible:outline-none"
       >
@@ -58,6 +64,7 @@ export default function UserMenu({ name, avatar }: UserMenuProps) {
           >
             My profile
           </Link>
+          {/* A form with the logOut server action, that clears the cookies on the server and redirects */}
           <form action={logOut}>
             <button
               type="submit"

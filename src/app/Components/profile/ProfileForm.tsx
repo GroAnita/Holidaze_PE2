@@ -19,6 +19,9 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
     updateProfileAction,
     {},
   );
+  // Controlled inputs the value lives in state so the previews and the bio counter update while typing
+  // Start value what the user typed before an error, otherwise the saved profile, otherwise empty
+
   const [avatarUrl, setAvatarUrl] = useState(
     state.values?.avatarUrl ?? profile.avatar?.url ?? "",
   );
@@ -26,6 +29,7 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
     state.values?.bannerUrl ?? profile.banner?.url ?? "",
   );
   const [bio, setBio] = useState(state.values?.bio ?? profile.bio ?? "");
+  // Preview URL for the avatar, only if it starts with http(s)
   const previewUrl = avatarUrl.startsWith("http") ? avatarUrl : undefined;
 
   return (
@@ -36,6 +40,7 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
 
       <form action={formAction} noValidate className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
+          {/* unoptimized: the URL changes while typing, so it skips Next.js image optimisation for the preview */}
           {bannerUrl.startsWith("http") && (
             <div className="relative h-32 w-full overflow-hidden rounded-lg">
               <Image
@@ -102,6 +107,7 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
           )}
         </div>
 
+        {/* the checkbox does not need state so it is uncontrolled, after error use what the user typed before, otherwise the saved profile value */}
         <label className="text-text-primary flex items-start gap-3 text-sm">
           <input
             type="checkbox"

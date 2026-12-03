@@ -11,6 +11,7 @@ type ProfileHeaderProps = {
 export default function ProfileHeader({ profile }: ProfileHeaderProps) {
   return (
     <div className="flex flex-col gap-4">
+      {/* Banner only shows if the user has added one. preload because it's the first large image on the page */}
       {profile.banner?.url && (
         <div className="relative h-40 w-full overflow-hidden rounded-xl sm:h-56">
           <Image

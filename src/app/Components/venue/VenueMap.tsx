@@ -7,6 +7,8 @@ type VenueMapProps = {
 };
 
 export default function VenueMap({ location, venueName }: VenueMapProps) {
+  // Use coordinates if the venue has them. Many venues have lat/lng 0 (not set),
+  // and 0 counts as false here, so those use the address instead of a spot in the ocean
   const hasCoordinates = Boolean(location.lat && location.lng);
   const query = hasCoordinates
     ? `${location.lat},${location.lng}`
@@ -14,12 +16,13 @@ export default function VenueMap({ location, venueName }: VenueMapProps) {
         .filter(Boolean)
         .join(", ");
 
-  if (!query) return null;
+  if (!query) return null; // No coordinates and no address: nothing to show on a map
   const placeLine = [location.city, location.country]
     .filter(Boolean)
     .join(", ");
   const cityLine = [location.zip, location.city].filter(Boolean).join(" ");
-
+  // encodeURIComponent makes the address safe for a URL.
+  // The embed URL needs no API key: t=k is satellite view, z=15 is the zoom level
   const encoded = encodeURIComponent(query);
   const embedUrl = `https://maps.google.com/maps?q=${encoded}&t=k&z=15&output=embed`;
   const linkUrl = `https://www.google.com/maps/search/?api=1&query=${encoded}`;

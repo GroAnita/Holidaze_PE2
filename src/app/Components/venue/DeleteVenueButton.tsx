@@ -13,7 +13,10 @@ export default function DeleteVenueButton({
   venueId,
   venueName,
 }: DeleteVenueButtonProps) {
+  // Two steps: first click shows "Are you sure?", so a venue isn't deleted by accident
   const [confirming, setConfirming] = useState(false);
+  // bind fills in the venue id, so the server action knows which venue to delete.
+  // The form itself sends no fields
   const [state, formAction, pending] = useActionState<FormState>(
     deleteVenueAction.bind(null, venueId),
     {},
