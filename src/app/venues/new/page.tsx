@@ -16,6 +16,7 @@ export default function NewVenuePage() {
   );
 }
 
+// Only venue managers may create venues. if not logged in , sent to log in.
 async function ManagerOnly() {
   const session = await getProfile();
   if (!session) redirect("/login");

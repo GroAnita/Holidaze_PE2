@@ -4,6 +4,7 @@ import StatusCard from "./Components/ui/StatusCard";
 
 export const metadata: Metadata = { title: "Page Not Found" };
 
+// Shown for unknown URL and when a page calls not found. i.e a non existing venue.
 export default function NotFound() {
   return (
     <StatusCard

@@ -1,9 +1,11 @@
-"use client";
+"use client"; // Error pages must be client components
 
 import { useEffect } from "react";
 import Button from "./Components/ui/Button";
 import StatusCard from "./Components/ui/StatusCard";
 
+// Shows instead of a page if something throws while rendering it
+// f.eks if API is down , header and footer still shows.
 export default function Error({
   error,
   retry,
@@ -11,6 +13,7 @@ export default function Error({
   error: unknown;
   retry: () => void;
 }) {
+  // Logs the error in the console for debugging purposes.
   useEffect(() => {
     console.error(error);
   }, [error]);
