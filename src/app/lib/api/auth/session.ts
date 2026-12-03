@@ -8,7 +8,9 @@ const PROFILE_COOKIE = "holidaze_profile";
 
 // secure: only sent over HTTPS in production.
 //sameSite lax: the cookie is not sent with requests from other sites, sercurity.
+//httpOnly: JS in the browser can not access this cookie.
 const cookieOptions = {
+  httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,
   path: "/",
@@ -17,12 +19,8 @@ const cookieOptions = {
 
 export async function setSession(token: string, profile: AuthProfile) {
   const cookieStore = await cookies();
-  // httpOnly: JS in the browser cannot access this cookie.
   cookieStore.set(TOKEN_COOKIE, token, { ...cookieOptions, httpOnly: true });
-  cookieStore.set(PROFILE_COOKIE, JSON.stringify(profile), {
-    ...cookieOptions,
-    httpOnly: false,
-  });
+  cookieStore.set(PROFILE_COOKIE, JSON.stringify(profile), cookieOptions);
 }
 
 export async function getToken() {
@@ -51,8 +49,5 @@ export async function clearSession() {
 // is called after editing the profile so header shows the new avatar straight away.
 export async function updateSessionProfile(profile: AuthProfile) {
   const cookieStore = await cookies();
-  cookieStore.set(PROFILE_COOKIE, JSON.stringify(profile), {
-    ...cookieOptions,
-    httpOnly: false,
-  });
+  cookieStore.set(PROFILE_COOKIE, JSON.stringify(profile), cookieOptions);
 }
