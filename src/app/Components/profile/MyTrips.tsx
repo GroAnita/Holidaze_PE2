@@ -24,7 +24,7 @@ export default function MyTrips({ bookings }: MyTripsProps) {
 
   return (
     <div className="font-manrope flex flex-col gap-10">
-      <section>
+      <section id="trips" className="scroll-mt-4">
         <h2 className="text-feedback-success-text border-text-primary mb-6 border-b pb-2 text-2xl">
           Your Upcoming stays
         </h2>
