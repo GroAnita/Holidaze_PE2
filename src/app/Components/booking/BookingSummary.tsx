@@ -1,6 +1,7 @@
 import type { DateRange } from "react-day-picker";
 import Button from "../ui/Button";
 import { formatDate, formatPrice, toApiDate } from "@/app/lib/format";
+import { pluralize } from "@/app/lib/format";
 
 type BookingSummaryProps = {
   range: DateRange | undefined;
@@ -19,12 +20,15 @@ export default function BookingSummary({
   price,
   isLoggedIn,
 }: BookingSummaryProps) {
+  // Only show the price and enable Reserve if dates are selected
   const hasDates = nights > 0 && range?.from && range.to;
   const total = price * nights;
 
+  // The stay is sent to the confirm page via URL parameters
+  // toApiDate gives "YYYY-MM-DD" format
   const bookHref = hasDates
     ? `/venues/${venueId}/book?${new URLSearchParams({
-        from: toApiDate(range.from!),
+        from: toApiDate(range.from!), // ! tells TS that dates exist, hasDates already has checked.
         to: toApiDate(range.to!),
         guests: String(guests),
       })}`
@@ -39,14 +43,12 @@ export default function BookingSummary({
             {formatDate(range.from!)} → {formatDate(range.to!)}
           </p>
           <p className="text-text-muted mb-4">
-            {nights} {nights === 1 ? "night" : "nights"} · {guests}{" "}
-            {guests === 1 ? "guest" : "guests"}
+            {pluralize(nights, "night")} · {pluralize(guests, "guest")}
           </p>
 
           <div className="border-border-control flex justify-between border-b pb-3">
             <span>
-              {formatPrice(price)} × {nights}{" "}
-              {nights === 1 ? "night" : "nights"}
+              {formatPrice(price)} × {pluralize(nights, "night")}
             </span>
             <span>{formatPrice(total)}</span>
           </div>
@@ -62,6 +64,7 @@ export default function BookingSummary({
       )}
 
       <div className="mt-6 flex">
+        {/* Three states: not logged in, dates chosen, no dates chosen */}
         {!isLoggedIn ? (
           <Button href="/login" className="w-full justify-center">
             Log in to reserve
