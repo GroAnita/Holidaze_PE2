@@ -24,6 +24,7 @@ export default function RegisterPage() {
               src="/register-hero.jpg"
               alt="Resort pool surrounded by palm trees"
               fill
+              sizes="384px"
               className="object-cover"
             />
           </div>

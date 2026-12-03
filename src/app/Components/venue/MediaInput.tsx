@@ -121,6 +121,7 @@ export default function MediaInput({
                   src={image.url}
                   alt={image.alt || "Venue photo"}
                   fill
+                  unoptimized
                   className="object-cover"
                 />
                 <button

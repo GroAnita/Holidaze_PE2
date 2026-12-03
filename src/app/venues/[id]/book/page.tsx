@@ -175,6 +175,8 @@ async function BookContent({
                 src={image?.url ?? "/gallery-placeholder.png"}
                 alt={image?.alt || venue.name}
                 fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+
                 className="object-cover"
               />
             </div>

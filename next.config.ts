@@ -7,8 +7,13 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackFileSystemCacheForDev: false,
   },
+  // Venue and profile images can come from any website, so allow all hosts.
+  // Next.js makes smaller WebP versions sized for each screen
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "**" },
+    ],
   },
   turbopack: {
     rules: {

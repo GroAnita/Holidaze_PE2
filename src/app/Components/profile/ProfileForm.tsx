@@ -38,7 +38,13 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
         <div className="flex flex-col gap-2">
           {bannerUrl.startsWith("http") && (
             <div className="relative h-32 w-full overflow-hidden rounded-lg">
-              <Image src={bannerUrl} alt="" fill className="object-cover" />
+              <Image
+                src={bannerUrl}
+                alt=""
+                fill
+                unoptimized
+                className="object-cover"
+              />
             </div>
           )}
           <FormField

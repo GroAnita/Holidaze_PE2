@@ -18,7 +18,13 @@ export default function Avatar({
       className={`bg-surface border-text-primary text-text-primary font-italiana relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border ${className}`}
     >
       {avatar?.url ? (
-        <Image src={avatar.url} alt={name} fill className="object-cover" />
+        <Image
+          src={avatar.url}
+          alt={name}
+          fill
+          sizes="112px"
+          className="object-cover"
+        />
       ) : (
         getInitials(name)
       )}

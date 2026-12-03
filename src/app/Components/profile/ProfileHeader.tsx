@@ -17,6 +17,7 @@ export default function ProfileHeader({ profile }: ProfileHeaderProps) {
             src={profile.banner.url}
             alt={profile.banner.alt || `${profile.name}'s banner`}
             fill
+            sizes="(min-width: 1200px) 1200px, 100vw"
             preload
             className="object-cover"
           />

@@ -28,6 +28,8 @@ export default function TripCard({ booking }: TripCardProps) {
           src={image?.url ?? "/gallery-placeholder.png"}
           alt={image?.alt || venue?.name || "Venue"}
           fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+
           className="object-cover"
         />
       </div>

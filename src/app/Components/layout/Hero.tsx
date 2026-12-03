@@ -8,6 +8,7 @@ export default function Hero() {
         src="/register-hero.jpg"
         alt="Resort hero image"
         fill
+        sizes="100vw"
         preload
         className="-z-10 object-cover"
       />
