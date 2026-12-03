@@ -8,6 +8,10 @@ All design work (Figma designs, mockups, colour palette and images) is my own. T
 
 ## Helped me decide on fonts for the project
 
+## 2 November
+
+- Github copilot helped me with some initial setup and sent a commit for me.
+
 ## 12 November
 
 - Helped fix TypeScript errors in `Button`
@@ -47,3 +51,6 @@ All design work (Figma designs, mockups, colour palette and images) is my own. T
 
 - **AI:** Helped me with some error checking I couldnt figure out myself, including validating URLs for avatar and banner images and handling errors correctly. apparently I had missed an } in my code. that put banner inside avatar.
   I found the issue and corrected it myself.
+
+  ## 3 December
+  - Helped with some of the wording for comments in the code
