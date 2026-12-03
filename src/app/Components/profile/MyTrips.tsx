@@ -1,4 +1,5 @@
 import type { BookingWithVenue } from "../../lib/api/bookings";
+import { toApiDate } from "../../lib/format";
 import Button from "../ui/Button";
 import TripCard from "./TripCard";
 
@@ -7,7 +8,7 @@ type MyTripsProps = {
 };
 
 export default function MyTrips({ bookings }: MyTripsProps) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = toApiDate(new Date());
   const upcoming = bookings.filter((b) => b.dateTo.slice(0, 10) >= today);
   const past = bookings.filter((b) => b.dateTo.slice(0, 10) < today).reverse();
 
