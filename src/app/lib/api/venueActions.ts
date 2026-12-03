@@ -6,7 +6,7 @@ import {
   deleteVenue,
   getVenues,
   updateVenue,
-  type VenuePayLoad,
+  type VenuePayload,
 } from "./venues";
 import { ApiError } from "./types";
 import type { FormState } from "./auth/actions";
@@ -99,7 +99,7 @@ function readVenueForm(formData: FormData) {
     errors.maxGuests = "Guests must be a whole number from 1 to 100.";
   }
 
-  const payload: VenuePayLoad = {
+  const payload: VenuePayload = {
     name,
     description,
     media,
