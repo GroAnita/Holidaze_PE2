@@ -11,6 +11,8 @@ import {
 import { ApiError } from "./types";
 import type { FormState } from "./auth/actions";
 
+// is called from "load more" button in VenueGrid (client component)
+// As a server action API key will stay on server.
 export async function loadMoreVenues(page: number, query: string) {
   return getVenues({ page, query });
 }
@@ -49,10 +51,13 @@ function readVenueForm(formData: FormData) {
   const price = Number(priceText);
   const maxGuests = Number(maxGuestsText);
 
+  // The form has one mediaURL and one mediaAlt for each image.
+  // getAll() get them all and they are matched by position.
   const mediaUrls = formData.getAll("mediaUrl").map(String);
   const mediaAlts = formData.getAll("mediaAlt").map(String);
   const media = mediaUrls.map((url, i) => ({ url, alt: mediaAlts[i] ?? "" }));
 
+  // Checkboxes are only actually set when ticked.
   const meta = {
     wifi: formData.has("wifi"),
     parking: formData.has("parking"),
@@ -89,6 +94,7 @@ function readVenueForm(formData: FormData) {
   if (!city) errors.city = "Please enter a city.";
   if (!country) errors.country = "Please enter a country.";
   if (!price || price <= 0) errors.price = "Please enter a price above 0.";
+  // Max guests must be a whole number from 1 to 100.
   if (!Number.isInteger(maxGuests) || maxGuests < 1 || maxGuests > 100) {
     errors.maxGuests = "Guests must be a whole number from 1 to 100.";
   }
@@ -119,12 +125,15 @@ export async function createVenueAction(
   try {
     await createVenue(payload, token);
   } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
     return { message: errorMessage(error), values };
   }
 
   redirect("/profile");
 }
 
+// id comes first because VenueForm use updateVenueAction.bind(null, id)
+// bind fills the id , so useActionState can pass prevState and formData correctly.
 export async function updateVenueAction(
   id: string,
   _prevState: FormState,
@@ -139,6 +148,7 @@ export async function updateVenueAction(
   try {
     await updateVenue(id, payload, token);
   } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
     return { message: errorMessage(error), values };
   }
 
@@ -152,6 +162,7 @@ export async function deleteVenueAction(id: string): Promise<FormState> {
   try {
     await deleteVenue(id, token);
   } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
     return { message: errorMessage(error) };
   }
 

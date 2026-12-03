@@ -58,7 +58,7 @@ export async function updateProfileAction(
     venueManager,
   };
 
-  // Only includes the avatar in payload if the avatarUrl is provided. same for banner
+  // Only includes the avatar in the payload if the avatarUrl is provided. same for banner
   if (avatarUrl) {
     payload.avatar = {
       url: avatarUrl,
@@ -74,7 +74,7 @@ export async function updateProfileAction(
   }
   try {
     const { data } = await updateProfile(session.name, payload, token);
-    // Update cookie too, so header shows the new avatar without needing a page reload.
+    // Update cookie too, so that the header shows the new avatar without needing a page reload.
     await updateSessionProfile({
       ...session,
       bio: data.bio,

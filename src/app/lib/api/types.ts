@@ -1,9 +1,12 @@
+// How the API error response from Noroff looks like
 export type ApiErrorResponse = {
   errors: { message: string }[];
   status?: string;
   statusCode?: number;
 };
 
+// An normal Error only has a message. This one also keeps the HTTP status.
+// So one can check for 401 and send the user to log in.
 export class ApiError extends Error {
   status: number;
   details?: ApiErrorResponse;
@@ -36,6 +39,8 @@ export type LoginPayload = {
   password: string;
 };
 
+// The logged in user is stored in the session cookie.
+// venueManager is always set here since the log in uses ?_holidaze=true
 export type AuthProfile = {
   name: string;
   email: string;
@@ -66,6 +71,7 @@ export type Location = {
   lng?: number;
 };
 
+// A profile like other endpoints return it
 export type Profile = {
   name: string;
   email: string;
@@ -77,9 +83,9 @@ export type Profile = {
 
 export type Booking = {
   id: string;
-  dateFrom: string;
+  dateFrom: string; //ISO date string
   dateTo: string;
   guests: number;
   updated: string;
-  customer?: Profile;
+  customer?: Profile; // Only inc when fetched with _customer or as part of _bookings
 };
