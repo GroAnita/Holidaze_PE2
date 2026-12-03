@@ -18,6 +18,7 @@ import BookingConfirmForm from "../../../Components/booking/BookingConfirmForm";
 
 export const metadata: Metadata = { title: "Confirm your booking" };
 
+// Display names for the amenities
 const amenityLabels = {
   wifi: "Wi-Fi",
   parking: "Parking",
@@ -25,6 +26,7 @@ const amenityLabels = {
   pets: "Pets allowed",
 } as const;
 
+// Match "YYYY-MM-DD" date format set in the URL from venue page.
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 export default function BookPage({
@@ -40,6 +42,8 @@ export default function BookPage({
   );
 }
 
+// The stay details comes in the URL from the Reserve Button.
+// Page still works after reload. Inside Suspense because it reads the URL and cookies.
 async function BookContent({
   params,
   searchParams,
@@ -70,6 +74,7 @@ async function BookContent({
   try {
     venue = (await getVenue(id)).data;
   } catch (error) {
+    // 404 Venue doesnt exist, 400 id isnt valid. Both show the custom 404 page.
     if (
       error instanceof ApiError &&
       (error.status === 404 || error.status === 400)
@@ -79,11 +84,14 @@ async function BookContent({
     throw error;
   }
 
+  // Can only be checked after fetching the venue
   if (guests > venue.maxGuests) redirect(backHref);
 
   const nights = nightsBetween(from, to);
   const total = nights * venue.price;
   const image = venue.media[0];
+  // Object.keys() will return string[], so "as" tells TS these are the amenities keys.
+  // Keep the ones the venue has and turn them into display names.
   const amenities = (
     Object.keys(amenityLabels) as (keyof typeof amenityLabels)[]
   )
@@ -203,6 +211,7 @@ async function BookContent({
             <p className="font-playfair-display text-hero-text text-2xl">
               Your little escape awaits.
             </p>
+            {/* Decorative image only for decoration */}
             <Image
               src="/not-found-island.png"
               alt=""

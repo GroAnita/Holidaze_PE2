@@ -21,6 +21,7 @@ export default function EditVenuePage({
   );
 }
 
+// Inside Suspense since it reads the cookies and venue id
 async function EditVenueContent({
   params,
 }: {
@@ -34,6 +35,7 @@ async function EditVenueContent({
   try {
     venue = (await getVenue(id)).data;
   } catch (error) {
+    // 404 Venue doesnt exist, 400 id isnt valid. Both show the custom 404 page.
     if (
       error instanceof ApiError &&
       (error.status === 404 || error.status === 400)
@@ -43,12 +45,12 @@ async function EditVenueContent({
     throw error;
   }
 
-  // Only the owner may edit
+  // Only the owner may edit, others are sent back to the venue page.
   if (venue.owner?.name !== session.name) redirect(`/venues/${id}`);
 
   return (
     <>
-      <VenueForm venue={venue} />s
+      <VenueForm venue={venue} />
       <DeleteVenueButton venueId={venue.id} venueName={venue.name} />
     </>
   );
