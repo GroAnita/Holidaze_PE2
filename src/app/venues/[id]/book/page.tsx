@@ -7,24 +7,11 @@ import { ArrowLeft } from "lucide-react";
 import { getProfile } from "../../../lib/api/auth/session";
 import { getVenue } from "../../../lib/api/venues";
 import { ApiError } from "../../../lib/api/types";
-import {
-  formatDate,
-  formatPrice,
-  nightsBetween,
-  pluralize,
-  toLocalDate,
-} from "../../../lib/format";
-import BookingConfirmForm from "../../../Components/booking/BookingConfirmForm";
+import { nightsBetween } from "../../../lib/format";
+import StayReview from "../../../Components/booking/StayReview";
+import StaySummaryCard from "../../../Components/booking/StaySummaryCard";
 
 export const metadata: Metadata = { title: "Confirm your booking" };
-
-// Display names for the amenities
-const amenityLabels = {
-  wifi: "Wi-Fi",
-  parking: "Parking",
-  breakfast: "Breakfast",
-  pets: "Pets allowed",
-} as const;
 
 // Match "YYYY-MM-DD" date format set in the URL from venue page.
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
@@ -89,17 +76,6 @@ async function BookContent({
 
   const nights = nightsBetween(from, to);
   const total = nights * venue.price;
-  const image = venue.media[0];
-  // Object.keys() will return string[], so "as" tells TS these are the amenities keys.
-  // Keep the ones the venue has and turn them into display names.
-  const amenities = (
-    Object.keys(amenityLabels) as (keyof typeof amenityLabels)[]
-  )
-    .filter((key) => venue.meta[key])
-    .map((key) => amenityLabels[key]);
-  const place = [venue.location.city, venue.location.country]
-    .filter(Boolean)
-    .join(", ");
 
   return (
     <div className="font-manrope">
@@ -119,95 +95,24 @@ async function BookContent({
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[3fr_2fr]">
-        {/* Left: review */}
-        <section className="bg-surface rounded-3xl p-6 md:p-10">
-          <h2 className="font-playfair-display text-brand text-3xl">
-            Review your stay
-          </h2>
-
-          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div>
-              <dt className="text-text-muted text-sm">Check-in</dt>
-              <dd className="text-text-primary text-lg">
-                {formatDate(toLocalDate(from))}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-text-muted text-sm">Check-out</dt>
-              <dd className="text-text-primary text-lg">
-                {formatDate(toLocalDate(to))}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-text-muted text-sm">Length of stay</dt>
-              <dd className="text-text-primary text-lg">
-                {pluralize(nights, "night")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-text-muted text-sm">Guests</dt>
-              <dd className="text-text-primary text-lg">
-                {pluralize(guests, "guest")}
-              </dd>
-            </div>
-          </dl>
-
-          <hr className="border-border-subtle my-8" />
-
-          <h3 className="text-brand text-sm font-semibold tracking-[0.3em] uppercase">
-            Good to know
-          </h3>
-          <ul className="text-text-primary mt-4 flex flex-col gap-2">
-            <li>Up to {pluralize(venue.maxGuests, "guest")} at this venue</li>
-            {amenities.length > 0 && <li>Includes: {amenities.join(", ")}</li>}
-            {venue.location.address && (
-              <li>Address: {venue.location.address}</li>
-            )}
-            <li>Payment is made directly to the host at check-in.</li>
-          </ul>
-        </section>
+        <StayReview
+          venue={venue}
+          from={from}
+          to={to}
+          nights={nights}
+          guests={guests}
+        />
 
         {/* Right: summary + confirm */}
         <div className="flex flex-col gap-6">
-          <section className="bg-surface rounded-3xl p-6">
-            <div className="relative aspect-video overflow-hidden rounded-2xl">
-              <Image
-                src={image?.url ?? "/gallery-placeholder.png"}
-                alt={image?.alt || venue.name}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-
-                className="object-cover"
-              />
-            </div>
-            <h2 className="font-playfair-display text-brand mt-4 text-3xl">
-              {venue.name}
-            </h2>
-            {place && <p className="text-text-muted">{place}</p>}
-            <p className="text-text-primary mt-3">
-              {formatDate(toLocalDate(from))} – {formatDate(toLocalDate(to))} ·{" "}
-              {pluralize(guests, "guest")}
-            </p>
-
-            <div className="border-border-subtle text-text-primary mt-4 flex justify-between border-b pb-4">
-              <span>
-                {formatPrice(venue.price)} × {pluralize(nights, "night")}
-              </span>
-              <span>{formatPrice(total)}</span>
-            </div>
-            <div className="font-playfair-display text-text-primary flex justify-between pt-4 text-2xl">
-              <span>Total</span>
-              <span>{formatPrice(total)}</span>
-            </div>
-
-            <BookingConfirmForm
-              venueId={venue.id}
-              dateFrom={from}
-              dateTo={to}
-              guests={guests}
-              total={total}
-            />
-          </section>
+          <StaySummaryCard
+            venue={venue}
+            from={from}
+            to={to}
+            nights={nights}
+            guests={guests}
+            total={total}
+          />
 
           <section className="bg-hero-panel flex items-center justify-between gap-4 overflow-hidden rounded-3xl px-8 py-6">
             <p className="font-playfair-display text-hero-text text-2xl">
