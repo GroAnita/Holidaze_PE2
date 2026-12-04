@@ -54,3 +54,6 @@ All design work (Figma designs, mockups, colour palette and images) is my own. T
 
   ## 3 December
   - Helped with some of the wording for comments in the code
+
+  ## 4 December
+  - Used ChatGpt to format my report , making it more readable and structured. I am good at writing it, but to make it look professional and well-organized, I needed some help with the formatting.
