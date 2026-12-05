@@ -120,7 +120,7 @@ The folders in brackets are Next.js route groups. They organise the files withou
 ## Planning and design
 
 - **Design (Figma):** [Exam project design](https://www.figma.com/design/uj15EGEU4V1XjUnBCIto1O/Exam-project?node-id=0-1&m=dev&t=vgI5ixt31xlmQHBt-1)
-- **Prototype (Figma):** [Clickable prototype](https://www.figma.com/proto/uj15EGEU4V1XjUnBCIto1O/Exam-project?node-id=0-1&t=vgI5ixt31xlmQHBt-1)
+- **Prototype (Figma):** [Clickable prototype](https://www.figma.com/proto/uj15EGEU4V1XjUnBCIto1O/HOLIDAZE?node-id=7-1366&viewport=541%2C528%2C0.21&t=OKpnp7mjuMKzjczn-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)
 - **Kanban board:** [GitHub Project board](https://github.com/users/GroAnita/projects/13)
 - **Gantt chart:** [Roadmap view](https://github.com/users/GroAnita/projects/13/views/4)
 
