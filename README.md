@@ -2,7 +2,7 @@
 
 Holidaze is a venue booking site built for Noroff's Project Exam 2. Guests can find and book unique stays. Venue managers can list their own venues and see who is booked.
 
-**Live site:** (https://holidaze-pe-2-delta.vercel.app))
+**Live site:** HOLIDAZE (https://holidaze-pe-2-delta.vercel.app)
 
 ![Holidaze home page](public/register-hero.jpg)
 
